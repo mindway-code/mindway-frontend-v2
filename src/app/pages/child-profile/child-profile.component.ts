@@ -316,6 +316,23 @@ export class ChildProfileComponent implements OnInit {
    * Seleciona uma criança.
    */
   onSelectChild(child: ChildRecord | null): void {
+    if (!child) {
+      this.applyIntentionalChildSelection(null);
+      return;
+    }
+
+    this.childService
+      .openChildProfile(child.id)
+      .pipe(take(1))
+      .subscribe({
+        next: (openedChild) => this.applyIntentionalChildSelection(openedChild),
+        error: () => {
+          // The child service exposes the profile-access error to the page.
+        },
+      });
+  }
+
+  private applyIntentionalChildSelection(child: ChildRecord | null): void {
     this.childService.selectChild(child);
 
     this.showCreateChild = false;
@@ -680,7 +697,7 @@ export class ChildProfileComponent implements OnInit {
       ].filter((value): value is string => Boolean(value?.trim()));
     }
     if (index === 3) {
-      return this.careProviders
+      const providers = this.careProviders
         .map((provider) =>
           [provider.type, provider.professional, provider.specialty, provider.frequency]
             .filter(Boolean)
@@ -688,10 +705,15 @@ export class ChildProfileComponent implements OnInit {
         )
         .filter(Boolean)
         .slice(0, 3);
+      return providers.length
+        ? providers
+        : this.sectionData[3]?.['Profissionais']?.trim()
+          ? [this.sectionData[3]['Profissionais']]
+          : [];
     }
     const keys: Record<number, string[]> = {
       4: ['Nome da escola', 'Série/ano', 'Turma'],
-      5: ['Rotina', 'Atividades favoritas', 'Interesses'],
+      5: ['Rotina', 'Atividades favoritas', 'Interesses', 'Observações sobre a rotina'],
       6: ['Observações gerais'],
     };
     if (index === 7)

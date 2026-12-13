@@ -8,27 +8,30 @@
 
       <div class="anamnesis-section-shell__actions">
         <button
-          class="btn-ui btn-ui--outline btn-ui--sm"
+          class="anamnesis-record-action"
           type="button"
           (click)="edit.emit()"
           [disabled]="editing || saving"
         >
+          <i class="bi" [ngClass]="exists ? 'bi-pencil' : 'bi-plus-lg'" aria-hidden="true"></i>
           {{ editing ? 'Editando' : exists ? 'Editar' : 'Adicionar' }}
         </button>
 
         <button
           *ngIf="exists && canDelete"
-          class="btn-ui btn-ui--accent btn-ui--sm"
+          class="anamnesis-record-action anamnesis-record-action--delete"
+          [attr.aria-label]="'Excluir ' + title"
+          [attr.title]="'Excluir ' + title"
           type="button"
           (click)="delete.emit()"
           [disabled]="saving"
         >
-          Excluir
+          <i class="bi bi-trash3" aria-hidden="true"></i>
         </button>
 
         <button
           *ngIf="editing"
-          class="btn-ui btn-ui--outline btn-ui--sm"
+          class="anamnesis-record-action"
           type="button"
           (click)="cancel.emit()"
           [disabled]="saving"

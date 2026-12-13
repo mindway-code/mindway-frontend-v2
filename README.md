@@ -37,6 +37,67 @@ Output goes to `dist/mindway-frontend-v2/browser/`.
 
 ## Development Workflow
 
+### Docker development and E2E
+
+Requires Docker Compose and the sibling `api` directory. From the workspace root,
+start the existing API stack using its configured `api/.env.dev`:
+
+```powershell
+docker compose --env-file api/.env.dev -f api/compose.dev.yaml up -d --build
+docker compose -f frontendV2/compose.dev.yaml up -d --build --renew-anon-volumes --wait --wait-timeout 300
+```
+
+Open <http://localhost:4207>. The frontend joins `mindway-dev_default`, created by
+the API Compose project. Requests to `/api` and `/socket.io` are forwarded to
+`http://api:3333` using Docker DNS. Browser requests use the frontend origin.
+If the API was started with a different Compose project name, set the
+`API_DEV_NETWORK` environment variable to its network name before starting the frontend.
+
+Source files are bind-mounted, with one-second polling for hot reload on Docker
+Desktop. Container dependencies and Angular cache use separate anonymous volumes.
+After changing `package-lock.json`, repeat the frontend startup command above:
+`--build --renew-anon-volumes` refreshes the image and its dependency volume.
+The health check requires both the frontend page and `/api/openapi.json` to respond.
+It validates the API schema response without consuming the authentication rate limit.
+The API must remain running for the frontend to report healthy.
+
+Run the existing Playwright suite from the host against this environment:
+
+```powershell
+cd frontendV2
+npm ci
+npx playwright install chrome
+$env:PLAYWRIGHT_BASE_URL = 'http://localhost:4207'
+$env:PLAYWRIGHT_API_URL = 'http://localhost:4207/api'
+npm run e2e
+```
+
+For the four-user permission and paired-load flow, run
+`npx playwright test e2e/four-user-permissions.spec.ts --project=chrome` from
+`frontendV2` with the two Playwright URLs above. The test creates and removes
+Brazilian family, therapist, health professional, and enterprise accounts. The
+enterprise account represents a clinic and school under the current role model.
+`LOAD_ROUNDS` controls the two-user read rounds (default 10, maximum 50). The
+clinic's child activity-history request is expected to return 403; it can view
+report revisions.
+
+Both browser traffic and API test requests now exercise the container proxy.
+Integration tests use the API's development database; apply the API's development
+migrations before running them. Tests requiring Google Chrome use the existing
+Playwright configuration. For an E2E runner in another container, attach it to the
+same API network and use `http://frontend:4207` and `http://frontend:4207/api`
+for those two variables. Install the test dependencies and Chrome in that runner.
+
+Inspect or stop only the frontend with:
+
+```powershell
+docker compose -f frontendV2/compose.dev.yaml logs -f frontend
+docker compose -f frontendV2/compose.dev.yaml down --volumes
+```
+
+Run these last commands from the workspace root. The external API network and
+API database volumes are managed by the API project and remain in place.
+
 ### Environment Configuration
 
 Set API endpoint in `src/environments/environment.ts` and `src/environments/environment.prod.ts`:

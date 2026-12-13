@@ -12,3 +12,22 @@
   gap: var(--gap-sm);
   align-items: center;
 }
+
+.anamnesis-section-shell__header > div {
+  min-width: 0;
+}
+
+.anamnesis-section-shell__actions button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (max-width: 500px) {
+  .anamnesis-section-shell__header {
+    flex-direction: column;
+  }
+
+  .anamnesis-section-shell__actions {
+    width: 100%;
+  }
+}

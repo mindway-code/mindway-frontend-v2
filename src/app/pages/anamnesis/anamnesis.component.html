@@ -378,6 +378,7 @@
                 class="anamnesis-readonly-section__trigger"
                 (click)="toggleReadOnlySection(section)"
                 [attr.aria-expanded]="readOnlyOpenSection === section"
+                [attr.aria-controls]="'anamnesis-detail-' + section"
               >
                 <span class="anamnesis-readonly-section__number">{{ i + 1 }}</span>
                 <span class="anamnesis-readonly-section__title"
@@ -403,7 +404,11 @@
                   aria-hidden="true"
                 ></i>
               </button>
-              <div class="anamnesis-readonly-section__body" *ngIf="readOnlyOpenSection === section">
+              <div
+                class="anamnesis-readonly-section__body"
+                [id]="'anamnesis-detail-' + section"
+                *ngIf="readOnlyOpenSection === section"
+              >
                 <div
                   class="anamnesis-readonly-field"
                   *ngFor="let field of getReadOnlyFields(anamnesis, section)"
@@ -771,11 +776,48 @@
           <div class="anamnesis-page__opened-section">
             <!-- VOLTAR PARA LISTA -->
 
-            <button type="button" class="anamnesis-page__back-button" (click)="closeSection()">
-              <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <div class="anamnesis-page__section-navigation">
+              <button
+                type="button"
+                class="anamnesis-page__navigation-button anamnesis-page__navigation-button--secondary"
+                (click)="goToPreviousSection()"
+                [disabled]="activeSectionNumber === 1 || ((saving$ | async) ?? false)"
+              >
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
 
-              Voltar para as se&#231;&#245;es
-            </button>
+                Anterior
+              </button>
+
+              <button
+                type="button"
+                class="anamnesis-page__navigation-button anamnesis-page__navigation-button--sections"
+                aria-label="Voltar para as seções"
+                (click)="closeSection()"
+              >
+                <i class="bi bi-list" aria-hidden="true"></i>
+
+                Voltar para as se&#231;&#245;es
+              </button>
+
+              <button
+                type="button"
+                class="anamnesis-page__navigation-button"
+                (click)="goToNextSection()"
+                [disabled]="(saving$ | async) ?? false"
+              >
+                <ng-container *ngIf="!isLastSection">
+                  Pr&#243;ximo
+
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </ng-container>
+
+                <ng-container *ngIf="isLastSection">
+                  Finalizar
+
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                </ng-container>
+              </button>
+            </div>
 
             <!-- =================================================
                  ETAPA 1
@@ -863,48 +905,6 @@
             <!-- =================================================
                  NAVEGA&#65533;?&#65533;fO ENTRE AS ETAPAS
                  ================================================= -->
-
-            <div class="anamnesis-page__section-navigation">
-              <button
-                type="button"
-                class="anamnesis-page__navigation-button anamnesis-page__navigation-button--secondary"
-                (click)="goToPreviousSection()"
-                [disabled]="activeSectionNumber === 1 || ((saving$ | async) ?? false)"
-              >
-                <i class="bi bi-arrow-left" aria-hidden="true"></i>
-
-                Anterior
-              </button>
-
-              <button
-                type="button"
-                class="anamnesis-page__navigation-button anamnesis-page__navigation-button--sections"
-                (click)="closeSection()"
-              >
-                <i class="bi bi-list" aria-hidden="true"></i>
-
-                Voltar para as se&#231;&#245;es
-              </button>
-
-              <button
-                type="button"
-                class="anamnesis-page__navigation-button"
-                (click)="goToNextSection()"
-                [disabled]="(saving$ | async) ?? false"
-              >
-                <ng-container *ngIf="!isLastSection">
-                  Pr&#243;ximo
-
-                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                </ng-container>
-
-                <ng-container *ngIf="isLastSection">
-                  Finalizar
-
-                  <i class="bi bi-check2" aria-hidden="true"></i>
-                </ng-container>
-              </button>
-            </div>
           </div>
         </ng-container>
       </ng-container>

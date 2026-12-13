@@ -454,3 +454,207 @@ app-footer .site-footer nav a:hover {
     padding-inline: 9px;
   }
 }
+
+/* Shared anamnesis record layout: clear labels, grouped values and restrained actions. */
+.anamnesis-page .anamnesis-section-shell {
+  border: 1px solid #dce7e9;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(18, 52, 76, 0.045);
+}
+
+.anamnesis-page .anamnesis-section-shell .card-ui__body {
+  padding: clamp(18px, 2.2vw, 30px);
+}
+
+.anamnesis-page .anamnesis-section-shell__header {
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e5edef;
+}
+
+.anamnesis-page .anamnesis-section-shell__header .card-ui__title {
+  margin-bottom: 4px;
+  color: #102f56;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.anamnesis-page .anamnesis-section-shell__header .card-ui__subtitle {
+  margin: 0;
+  color: #526278;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.anamnesis-page .anamnesis-section__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+
+.anamnesis-page .anamnesis-section__field {
+  min-width: 0;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid #edf1f3;
+  border-radius: 0;
+  background: #fff;
+  color: #20384e;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.anamnesis-page .anamnesis-section__field strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #526278;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+
+.anamnesis-page .anamnesis-section__span-2 {
+  grid-column: 1 / -1;
+}
+
+.anamnesis-page .anamnesis-section-shell__actions .btn-ui {
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: 'Nunito', system-ui, sans-serif !important;
+}
+
+.anamnesis-page .anamnesis-section__form textarea.input-ui__control {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.anamnesis-page .anamnesis-section__form textarea[formcontrolname='schoolPeriod'] {
+  min-height: 90px;
+}
+
+.anamnesis-page .anamnesis-section-shell__actions .anamnesis-section-shell__action--delete {
+  border: 1px solid #f0c9c6;
+  background: #fff8f7;
+  color: #a2352d;
+}
+
+.anamnesis-page .anamnesis-section-shell__actions .anamnesis-section-shell__action--delete:hover {
+  border-color: #d99791;
+  background: #fff0ee;
+}
+
+.anamnesis-page .anamnesis-section__form-grid {
+  column-gap: 18px;
+  row-gap: 20px;
+}
+
+.anamnesis-page .anamnesis-section__footer {
+  padding-top: 18px;
+  margin-top: 8px;
+  border-top: 1px solid #e5edef;
+}
+
+.anamnesis-page .anamnesis-section__footer .btn-ui {
+  min-height: 44px;
+  min-width: 120px;
+}
+
+@media (max-width: 700px) {
+  .anamnesis-page .anamnesis-section__grid,
+  .anamnesis-page .anamnesis-section__form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anamnesis-page .anamnesis-section__field {
+    padding: 16px 0;
+  }
+
+  .anamnesis-page .anamnesis-section-shell__header {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .anamnesis-page .anamnesis-section__footer .btn-ui {
+    width: 100%;
+  }
+}
+
+.anamnesis-page .anamnesis-record-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #08767e;
+  font: 600 0.875rem system-ui, sans-serif !important;
+  cursor: pointer;
+}
+
+.anamnesis-page .anamnesis-record-action:hover {
+  background: #edf9f8;
+}
+
+.anamnesis-page .anamnesis-record-action--delete {
+  color: #b42332;
+}
+
+.anamnesis-page .anamnesis-record-action--delete:hover {
+  background: #fff0f1;
+}
+
+.anamnesis-page .anamnesis-record-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.anamnesis-page .anamnesis-page__section-navigation {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.anamnesis-page .anamnesis-page__section-navigation .anamnesis-page__navigation-button {
+  width: auto;
+  min-width: 44px;
+  padding: 8px 12px;
+  background: #fff;
+  border-color: #dce7e9;
+  color: #18495d;
+}
+
+@media (max-width: 500px) {
+  .anamnesis-page .anamnesis-page__navigation-button--sections {
+    font-size: 0;
+  }
+
+  .anamnesis-page .anamnesis-page__navigation-button--sections i {
+    font-size: 18px;
+  }
+
+  .anamnesis-page .anamnesis-section-shell__header {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .anamnesis-page .anamnesis-section-shell__actions {
+    width: auto;
+    margin-left: auto;
+    gap: 4px;
+  }
+}

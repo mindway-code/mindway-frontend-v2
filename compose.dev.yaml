@@ -1,0 +1,34 @@
+name: mindway-frontend-dev
+
+services:
+  frontend:
+    build:
+      context: .
+      target: dev
+    init: true
+    ports:
+      - '4207:4207'
+    volumes:
+      - .:/app
+      # Keep Linux dependencies and build cache separate from the host.
+      - /app/node_modules
+      - /app/.angular
+    networks:
+      - api-dev
+    healthcheck:
+      # Use the public schema endpoint to avoid consuming the API auth rate limit.
+      test:
+        - CMD
+        - node
+        - -e
+        - "Promise.all(['/', '/api/openapi.json'].map(async path => { const r = await fetch('http://127.0.0.1:4207' + path, { signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(String(r.status)); if (path.endsWith('.json') && !(await r.json()).openapi) throw new Error('Invalid API response'); })).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 5
+
+networks:
+  api-dev:
+    external: true
+    # Created by ../api/compose.dev.yaml; start that stack first.
+    name: ${API_DEV_NETWORK:-mindway-dev_default}

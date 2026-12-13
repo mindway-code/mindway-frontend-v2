@@ -18,7 +18,7 @@
       <div class="anamnesis-section__field">
         <strong>Dorme às:</strong> {{ data.sleepsAt ?? '-' }}
       </div>
-      <div class="anamnesis-section__field">
+      <div class="anamnesis-section__field anamnesis-section__span-2">
         <strong>Terapias:</strong> {{ data.therapies ?? '-' }}
       </div>
       <div class="anamnesis-section__field">
@@ -54,23 +54,23 @@
       </div>
       <div class="input-ui anamnesis-section__span-2">
         <div class="input-ui__field">
-          <input
+          <textarea
             class="input-ui__control"
-            type="text"
             formControlName="therapies"
             placeholder=" "
-          />
+            rows="3"
+          ></textarea>
           <label class="input-ui__label">Terapias</label>
         </div>
       </div>
       <div class="input-ui">
         <div class="input-ui__field">
-          <input
+          <textarea
             class="input-ui__control"
-            type="text"
             formControlName="schoolPeriod"
             placeholder=" "
-          />
+            rows="2"
+          ></textarea>
           <label class="input-ui__label">Período escolar</label>
         </div>
       </div>

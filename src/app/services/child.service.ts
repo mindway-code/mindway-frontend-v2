@@ -123,6 +123,31 @@ export class ChildService {
     return this.selectedChildSubject.value;
   }
 
+  /**
+   * Opens one child profile through the detail endpoint. Each successful call represents one
+   * intentional profile access and will be counted by the backend activity ledger.
+   * Do not use this method for background refreshes or child selectors.
+   */
+  openChildProfile(childId: string): Observable<ChildRecord> {
+    this.loadingSubject.next(true);
+    this.errorSubject.next(null);
+
+    return this.http.get<SuccessResponse<ChildRecord>>(`${this.childrenUrl}/${childId}`).pipe(
+      timeout(12_000),
+      map((res) => res.data),
+      tap((opened) => {
+        this.childrenSubject.next(
+          this.childrenSubject.value.map((child) => (child.id === opened.id ? opened : child)),
+        );
+      }),
+      catchError((err) => {
+        this.errorSubject.next('Não foi possível abrir o perfil da criança.');
+        return throwError(() => err);
+      }),
+      finalize(() => this.loadingSubject.next(false)),
+    );
+  }
+
   updateChild(childId: string, payload: UpdateChildDTO): Observable<ChildRecord> {
     this.savingSubject.next(true);
     this.errorSubject.next(null);

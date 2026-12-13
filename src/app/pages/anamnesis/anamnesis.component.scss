@@ -3,7 +3,7 @@
   --anamnesis-primary: #078b92;
   --anamnesis-primary-hover: #06757b;
   --anamnesis-heading: #102f56;
-  --anamnesis-text: #718096;
+  --anamnesis-text: #526278;
   --anamnesis-surface: #fff;
   --anamnesis-border: #dfe7eb;
   --anamnesis-focus: 2px solid var(--anamnesis-primary);
@@ -13,6 +13,11 @@
   max-width: none;
   margin: 0 auto;
   padding: 0 0 2rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
 }
 
 /* Hero */
@@ -849,5 +854,309 @@
   .anamnesis-page__back-button,
   .anamnesis-page__navigation-button {
     transition: none;
+  }
+}
+
+/* Keep the overview legible and usable with long clinical content. */
+.anamnesis-page :is(h1, h2, h3, p, span, button) {
+  // Global typography names a web font without a fallback.
+  font-family:
+    'Nunito',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif !important;
+}
+
+.anamnesis-page__children,
+.anamnesis-page__sections,
+.anamnesis-page__section-list {
+  width: 100%;
+  min-width: 0;
+}
+
+.anamnesis-page__subtitle,
+.anamnesis-page__section-copy,
+.anamnesis-page__child-copy p,
+.anamnesis-page__child-option-meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.anamnesis-page__section-item-content h3 {
+  font-size: 1rem;
+}
+
+.anamnesis-page__section-item-content p {
+  font-size: 0.875rem;
+}
+
+.anamnesis-page__child-action,
+.anamnesis-page__back-button,
+.anamnesis-page__navigation-button {
+  min-height: 44px;
+}
+
+.anamnesis-page button:focus-visible {
+  outline: 3px solid #087f8c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .anamnesis-page {
+    display: block;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .anamnesis-page__children-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anamnesis-page__steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .anamnesis-page__steps::before {
+    display: none;
+  }
+
+  .anamnesis-page__step {
+    width: auto;
+    min-width: 0;
+    flex-direction: row;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .anamnesis-page__step-number {
+    flex: 0 0 28px;
+  }
+
+  .anamnesis-page__step-label {
+    max-width: none;
+    margin: 0;
+    font-size: 0.75rem;
+    overflow-wrap: normal;
+  }
+
+  .anamnesis-page__section-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 14px;
+  }
+
+  .anamnesis-page__section-item-status {
+    grid-column: 2;
+    justify-content: space-between;
+  }
+
+  .anamnesis-page__section-item-badge {
+    display: inline-flex;
+    font-size: 0.75rem;
+  }
+
+  .anamnesis-page__section-item-content p {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  .anamnesis-page__child-card,
+  .anamnesis-page__opened-section {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .anamnesis-page__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Section switching stays beside the record heading on narrow screens. */
+.anamnesis-page__opened-section > .anamnesis-page__section-navigation {
+  display: grid;
+  grid-template-columns: auto minmax(44px, 1fr) auto;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.anamnesis-page__opened-section
+  .anamnesis-page__section-navigation
+  .anamnesis-page__navigation-button {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  justify-self: stretch;
+  background: white;
+  color: #18495d;
+}
+@media (max-width: 500px) {
+  .anamnesis-page__opened-section .anamnesis-page__navigation-button--sections {
+    font-size: 0;
+  }
+  .anamnesis-page__opened-section .anamnesis-page__navigation-button--sections i {
+    font-size: 18px;
+  }
+}
+
+/* Professional records share the family view's white surface and label/value hierarchy. */
+.anamnesis-readonly-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 370px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #edf9f8;
+  color: #22626a;
+}
+.anamnesis-readonly-badge strong,
+.anamnesis-readonly-badge small {
+  display: block;
+  line-height: 1.5;
+}
+.anamnesis-readonly-badge strong {
+  font-size: 0.875rem;
+}
+.anamnesis-readonly-badge small {
+  font-size: 0.75rem;
+}
+.anamnesis-readonly-sections {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 14px;
+}
+.anamnesis-readonly-section {
+  min-width: 0;
+  border: 1px solid #dce7e9;
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+}
+.anamnesis-readonly-section__trigger {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  padding: 18px 22px;
+  border: 0;
+  background: white;
+  color: #102f56;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.anamnesis-readonly-section__trigger:hover {
+  background: #f4fcfb;
+}
+.anamnesis-readonly-section__trigger:focus-visible {
+  outline: 3px solid #087f8c;
+  outline-offset: -3px;
+}
+.anamnesis-readonly-section__number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e5f6f3;
+  color: #08747c;
+  font-weight: 700;
+}
+.anamnesis-readonly-section__title {
+  min-width: 0;
+}
+.anamnesis-readonly-section__title strong,
+.anamnesis-readonly-section__title small {
+  display: block;
+  line-height: 1.5;
+}
+.anamnesis-readonly-section__title strong {
+  font-size: 1rem;
+}
+.anamnesis-readonly-section__title small {
+  font-size: 0.875rem;
+  color: #526278;
+}
+.anamnesis-readonly-section__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #526278;
+  font-size: 0.75rem;
+}
+.anamnesis-readonly-section__status.is-complete {
+  color: #187653;
+}
+.anamnesis-readonly-section__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  padding: 0 24px 20px;
+  border-top: 1px solid #edf1f3;
+}
+.anamnesis-readonly-field {
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid #edf1f3;
+  overflow-wrap: anywhere;
+}
+.anamnesis-readonly-field strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #526278;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.anamnesis-readonly-field span {
+  display: block;
+  color: #20384e;
+  font-size: 1rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.anamnesis-readonly-section__empty {
+  grid-column: 1 / -1;
+  margin: 18px 0 0;
+  color: #526278;
+}
+@media (max-width: 700px) {
+  .anamnesis-readonly-badge {
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .anamnesis-readonly-section__trigger {
+    grid-template-columns: 28px minmax(0, 1fr) 18px;
+    padding: 16px;
+    gap: 8px 12px;
+  }
+  .anamnesis-readonly-section__number {
+    width: 28px;
+    height: 28px;
+  }
+  .anamnesis-readonly-section__status {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .anamnesis-readonly-section__trigger > .bi {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .anamnesis-readonly-section__body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 18px 18px;
   }
 }

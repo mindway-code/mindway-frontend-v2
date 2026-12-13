@@ -24,6 +24,9 @@ describe('ChildProfileComponent business rules', () => {
       error$: of(null),
       selectChild: jasmine.createSpy('selectChild'),
       getSelectedChildSnapshot: jasmine.createSpy('getSelectedChildSnapshot').and.returnValue(null),
+      openChildProfile: jasmine
+        .createSpy('openChildProfile')
+        .and.callFake((id: string) => of(child(id, 'Opened', 8))),
       createChild: jasmine.createSpy('createChild').and.returnValue(of(child('new', 'New', 5))),
       updateChild: jasmine.createSpy('updateChild').and.returnValue(of(child('c1', 'Updated', 8))),
       loadAccessibleChildren: jasmine.createSpy('loadAccessibleChildren').and.returnValue(of([])),
@@ -96,5 +99,16 @@ describe('ChildProfileComponent business rules', () => {
     expect(childService.createChild).not.toHaveBeenCalled();
     expect(component.editingChild).toBeNull();
     expect(component.directoryMessage).toBe('Perfil atualizado.');
+  });
+
+  it('opens the detail endpoint once for an intentional profile click', () => {
+    const selected = child('c1', 'Child', 8);
+
+    component.onSelectChild(selected);
+
+    expect(childService.openChildProfile).toHaveBeenCalledOnceWith('c1');
+    expect(childService.selectChild).toHaveBeenCalledWith(
+      jasmine.objectContaining({ id: 'c1', name: 'Opened' }),
+    );
   });
 });

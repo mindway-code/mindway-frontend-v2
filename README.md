@@ -37,6 +37,20 @@ Output goes to `dist/mindway-frontend-v2/browser/`.
 
 ## Development Workflow
 
+### Production API routing
+
+Production keeps `environment.apiUrl` at `/api`. The deployed `public/_redirects`
+proxies requests to `https://mindway-api-yqh8.onrender.com/api` before the SPA
+fallback. Use `npm run build` and publish `dist/mindway-frontend-v2` (the current
+Angular browser builder does not append `/browser`). The build copies `_redirects`
+to that directory. This setup requires hosting that supports Netlify-style proxy
+rules; it is not interpreted by a plain static file server.
+
+Use the frontend's actual HTTPS origin as `CORS_ORIGIN` in the Render API settings.
+Keep `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and `COOKIE_DOMAIN` empty so
+refresh cookies remain host-only. Authentication requests already use credentials.
+After deployment, verify `/api/health` on the frontend URL and a login/refresh flow.
+
 ### Docker development and E2E
 
 Requires Docker Compose and the sibling `api` directory. From the workspace root,

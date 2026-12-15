@@ -1,3 +1,4 @@
+import { getChildProfilePhoto } from '../../shared/profile-photos';
 import type { ChildRecord } from '../../api/interfaces/child.interface';
 
 type FlexibleChildRecord = ChildRecord & Record<string, unknown>;
@@ -20,23 +21,7 @@ export function getChildInitial(child: ChildRecord): string {
 }
 
 export function getChildPhoto(child: ChildRecord): string | null {
-  const data = getFlexibleChild(child);
-  const photo =
-    asString(data['photoUrl']) ||
-    asString(data['avatarUrl']) ||
-    asString(data['imageUrl']) ||
-    asString(data['photo']);
-
-  if (photo) return photo;
-  if (typeof localStorage === 'undefined') return null;
-
-  try {
-    const saved = localStorage.getItem(`mindway-child-profile-${child.id}`);
-    const profile = saved ? (JSON.parse(saved) as Record<string, unknown>) : null;
-    return asString(profile?.['photo']) || asString(profile?.['photoUrl']) || null;
-  } catch {
-    return null;
-  }
+  return getChildProfilePhoto(child);
 }
 
 export function getChildAge(child: ChildRecord): string {

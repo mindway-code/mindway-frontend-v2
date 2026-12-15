@@ -1388,3 +1388,32 @@
     transition: none;
   }
 }
+.child-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  label,
+  button {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    color: #087f85;
+    font-size: 0.875rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+  }
+  button {
+    color: #b42318;
+  }
+  label:focus-within,
+  button:focus-visible {
+    outline: 2px solid #087f85;
+    outline-offset: 2px;
+  }
+  small {
+    flex-basis: 100%;
+    color: #596d83;
+  }
+}

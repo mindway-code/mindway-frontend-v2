@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../../../../shared/profile-photos';
 import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import type { ChildRecord } from '../../../../api/interfaces/child.interface';
 import { getChildInitial, getChildPhoto } from '../../dashboard-child.utils';
@@ -120,7 +121,7 @@ export class FamilyDashboardComponent implements OnChanges {
     }
 
     try {
-      this.profilePhoto = localStorage.getItem(storageKey);
+      this.profilePhoto = getAccountPhoto(this.viewModel.userId ?? '');
     } catch {
       this.profilePhoto = null;
     }

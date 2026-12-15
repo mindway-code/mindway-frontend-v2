@@ -481,11 +481,33 @@
             <img
               *ngIf="getChildPhoto(child) as photo; else previewChildInitial"
               [src]="photo"
-              alt="photo"
+              alt=""
             /><ng-template #previewChildInitial>{{ getChildInitial(child) }}</ng-template>
           </div>
           <div class="profile-preview__identity">
             <h3>{{ getChildName(child) }}</h3>
+            <div class="child-photo-actions" *ngIf="!isProfessionalView">
+              <label for="child-photo"
+                ><i class="bi bi-camera" aria-hidden="true"></i> Alterar foto</label
+              >
+              <input
+                id="child-photo"
+                type="file"
+                accept="image/*"
+                class="visually-hidden"
+                (change)="onChildPhotoSelected($event)"
+              />
+              <button
+                type="button"
+                *ngIf="getChildPhoto(child)"
+                (click)="removeChildPhoto()"
+                aria-label="Remover foto da criança"
+              >
+                <i class="bi bi-trash" aria-hidden="true"></i>
+              </button>
+              <small>Salva apenas neste navegador. Até 2 MB.</small>
+            </div>
+            <p *ngIf="photoError" role="alert">{{ photoError }}</p>
             <p>
               {{ getChildAge(child) }} <span aria-hidden="true">|</span> Nascimento:
               {{ formatBirthDate(child) }}

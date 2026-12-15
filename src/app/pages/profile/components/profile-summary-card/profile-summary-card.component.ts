@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../../../../shared/profile-photos';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import type { UserRecord } from '../../../../api/interfaces/user.interface';
 
@@ -32,7 +33,7 @@ export class ProfileSummaryCardComponent {
 
   get profilePhoto(): string | null {
     if (!this.user?.id || typeof localStorage === 'undefined') return null;
-    return localStorage.getItem(`mindway-account-photo-${this.user.id}`);
+    return getAccountPhoto(this.user.id);
   }
 
   onPushNotificationsChange(event: Event): void {

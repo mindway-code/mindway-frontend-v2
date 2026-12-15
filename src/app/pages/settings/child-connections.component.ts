@@ -6,6 +6,7 @@ import { finalize } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AssociationChildService, ChildConnection } from '../../services/association-child.service';
 import { ChildService } from '../../services/child.service';
+import { getChildProfilePhoto } from '../../shared/profile-photos';
 
 @Component({
   selector: 'app-child-connections',
@@ -60,7 +61,12 @@ import { ChildService } from '../../services/child.service';
       </p>
       <article class="links-child" *ngFor="let link of connections">
         <div class="links-name">
-          <span class="links-avatar" aria-hidden="true">{{ link.child.name.charAt(0) }}</span
+          <span class="links-avatar" aria-hidden="true"
+            ><img
+              *ngIf="getPhoto(link.child) as photo; else initial"
+              [src]="photo"
+              alt=""
+            /><ng-template #initial>{{ link.child.name.charAt(0) }}</ng-template></span
           ><strong>{{ link.child.name }}</strong>
         </div>
         <button
@@ -231,6 +237,12 @@ import { ChildService } from '../../services/child.service';
       }
       .links-avatar {
         font-size: 1rem;
+        overflow: hidden;
+      }
+      .links-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
       .links-disconnect {
         color: #ae2635;
@@ -291,6 +303,7 @@ import { ChildService } from '../../services/child.service';
   ],
 })
 export class ChildConnectionsComponent implements OnInit {
+  readonly getPhoto = getChildProfilePhoto;
   private readonly destroyRef = inject(DestroyRef);
   code = '';
   connections: ChildConnection[] = [];

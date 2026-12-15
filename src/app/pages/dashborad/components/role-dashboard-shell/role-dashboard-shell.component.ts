@@ -8,6 +8,7 @@ import {
   getChildPhoto,
 } from '../../dashboard-child.utils';
 import type { DashboardViewModel, RoleDashboardConfig } from '../../dashboard.models';
+import { getAccountPhoto } from '../../../../shared/profile-photos';
 
 @Component({
   selector: 'app-role-dashboard-shell',
@@ -30,6 +31,10 @@ export class RoleDashboardShellComponent {
   readonly getInitial = getChildInitial;
   readonly getName = getChildName;
   readonly getPhoto = getChildPhoto;
+
+  get profilePhoto(): string | null {
+    return this.viewModel.userId ? getAccountPhoto(this.viewModel.userId) : null;
+  }
 
   get firstName(): string {
     return this.viewModel.displayName.split(/\s+/)[0] || this.viewModel.roleLabel;

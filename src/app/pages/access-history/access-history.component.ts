@@ -1,3 +1,4 @@
+import { getChildProfilePhoto } from '../../shared/profile-photos';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 import type {
@@ -112,14 +113,7 @@ export class AccessHistoryComponent implements OnInit, OnDestroy {
   }
 
   getChildPhoto(child: ChildRecord): string | null {
-    if (typeof localStorage === 'undefined') return null;
-    try {
-      const saved = localStorage.getItem(`mindway-child-profile-${child.id}`);
-      const profile = saved ? JSON.parse(saved) : null;
-      return typeof profile?.photo === 'string' ? profile.photo : null;
-    } catch {
-      return null;
-    }
+    return getChildProfilePhoto(child);
   }
 
   formatBirthDate(value: string): string {

@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../profile-photos';
 import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -22,8 +23,7 @@ export class NavbarComponent {
   }
 
   getProfilePhoto(userId: string): string | null {
-    if (typeof localStorage === 'undefined') return null;
-    return localStorage.getItem(`mindway-account-photo-${userId}`);
+    return getAccountPhoto(userId);
   }
 
   getFirstName(name: string | null | undefined, email: string | null | undefined): string {

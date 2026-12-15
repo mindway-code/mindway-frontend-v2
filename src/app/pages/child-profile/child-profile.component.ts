@@ -1,4 +1,9 @@
 import {
+  getAccountPhoto,
+  getChildProfilePhoto,
+  saveChildProfilePhoto,
+} from '../../shared/profile-photos';
+import {
   Component,
   DestroyRef,
   ElementRef,
@@ -364,12 +369,7 @@ export class ChildProfileComponent implements OnInit {
   }
 
   getUserPhoto(userId: string): string | null {
-    if (typeof localStorage === 'undefined') return null;
-    try {
-      return localStorage.getItem(`mindway-account-photo-${userId}`);
-    } catch {
-      return null;
-    }
+    return getAccountPhoto(userId);
   }
 
   getUserInitial(name?: string | null, email?: string | null): string {
@@ -967,6 +967,7 @@ export class ChildProfileComponent implements OnInit {
           medicationEntries: this.medicationEntries,
           activityHistory: nextHistory,
           photo: this.childPhoto,
+          photoRemoved: this.childPhoto === null,
         }),
       );
       this.activityHistory = nextHistory;
@@ -1147,7 +1148,7 @@ export class ChildProfileComponent implements OnInit {
         }
       } else {
         this.sectionData = parsed?.sections ?? this.sectionData;
-        this.childPhoto = parsed?.photo ?? parsed?.photoUrl ?? null;
+        this.childPhoto = getChildProfilePhoto({ id: childId });
         this.activityHistory = Array.isArray(parsed?.activityHistory)
           ? parsed.activityHistory.map((item: Partial<ProfileActivity>) => ({
               id: item.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -1294,34 +1295,49 @@ export class ChildProfileComponent implements OnInit {
   }
 
   getChildPhoto(child: ChildRecord): string | null {
-    const data = child as any;
-    const photo = data.photoUrl ?? data.avatarUrl ?? data.imageUrl ?? data.photo;
-    if (photo) return photo;
-    if (this.childService.getSelectedChildSnapshot()?.id === child.id && this.childPhoto)
-      return this.childPhoto;
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const saved = localStorage.getItem(`mindway-child-profile-${child.id}`);
-        const parsed = saved ? JSON.parse(saved) : null;
-        return parsed?.photo ?? parsed?.photoUrl ?? null;
-      } catch {
-        return null;
-      }
-    }
-    return null;
+    return getChildProfilePhoto(child);
   }
 
   onChildPhotoSelected(event: Event): void {
+    if (this.isProfessionalView) return;
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
+    input.value = '';
+    this.photoError = null;
+    if (!file) return;
+    if (!file.type.startsWith('image/') || file.size > 2_000_000) {
+      this.photoError = 'Selecione uma imagem de até 2 MB.';
+      return;
+    }
+    const childId = this.childService.getSelectedChildSnapshot()?.id;
+    if (!childId) return;
     const reader = new FileReader();
     reader.onload = () => {
-      this.childPhoto = String(reader.result);
-      this.saveSection();
+      try {
+        const photo = String(reader.result);
+        saveChildProfilePhoto(childId, photo);
+        this.childPhoto = photo;
+      } catch {
+        this.photoError = 'Não foi possível salvar a foto neste navegador.';
+      }
     };
+    reader.onerror = () => (this.photoError = 'Não foi possível ler a imagem.');
     reader.readAsDataURL(file);
-    input.value = '';
+  }
+
+  photoError: string | null = null;
+
+  removeChildPhoto(): void {
+    if (this.isProfessionalView) return;
+    const childId = this.childService.getSelectedChildSnapshot()?.id;
+    if (!childId) return;
+    try {
+      saveChildProfilePhoto(childId, null);
+      this.childPhoto = null;
+      this.photoError = null;
+    } catch {
+      this.photoError = 'Não foi possível remover a foto neste navegador.';
+    }
   }
 
   /**

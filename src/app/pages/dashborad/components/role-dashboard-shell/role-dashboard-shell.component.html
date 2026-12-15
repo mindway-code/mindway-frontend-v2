@@ -10,7 +10,12 @@
     </time>
     <span class="role-brand__divider" aria-hidden="true"></span>
     <span class="role-brand__greeting">Olá, {{ firstName }}</span>
-    <span class="role-brand__avatar" aria-hidden="true">{{ profileInitial }}</span>
+    <span class="role-brand__avatar" aria-hidden="true"
+      ><img *ngIf="profilePhoto; else accountInitial" [src]="profilePhoto" alt="" /><ng-template
+        #accountInitial
+        >{{ profileInitial }}</ng-template
+      ></span
+    >
   </div>
 </header>
 

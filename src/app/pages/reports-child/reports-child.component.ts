@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../../shared/profile-photos';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, combineLatest, map, take } from 'rxjs';
@@ -46,9 +47,7 @@ export class ReportsChildComponent implements OnInit {
   readonly canCreateReport$ = combineLatest([
     this.selectedChild$,
     this.authService.currentUser$,
-  ]).pipe(
-    map(([child, user]) => !!child && !!user),
-  );
+  ]).pipe(map(([child, user]) => !!child && !!user));
 
   readonly reportsWithPermissions$ = this.reportsChildService.reports$;
 
@@ -282,8 +281,7 @@ export class ReportsChildComponent implements OnInit {
   }
 
   getUserPhoto(userId: string): string | null {
-    if (typeof localStorage === 'undefined') return null;
-    return localStorage.getItem(`mindway-account-photo-${userId}`);
+    return getAccountPhoto(userId);
   }
 
   countShared(reports: ReportWithPermissions[]): number {
@@ -312,6 +310,11 @@ export class ReportsChildComponent implements OnInit {
   }
 
   private hasManagementCapability(report: ReportsChildRecord): boolean {
-    return report.capabilities.canEditDraft || report.capabilities.canSubmit || report.capabilities.canCreateRevision || report.capabilities.canArchive;
+    return (
+      report.capabilities.canEditDraft ||
+      report.capabilities.canSubmit ||
+      report.capabilities.canCreateRevision ||
+      report.capabilities.canArchive
+    );
   }
 }

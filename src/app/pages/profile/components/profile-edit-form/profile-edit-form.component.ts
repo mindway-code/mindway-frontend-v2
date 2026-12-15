@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../../../../shared/profile-photos';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import type { UpdateUserDTO, UserRecord } from '../../../../api/interfaces/user.interface';
@@ -107,7 +108,7 @@ export class ProfileEditFormComponent implements OnChanges {
     }
 
     try {
-      this.profilePhoto = localStorage.getItem(storageKey);
+      this.profilePhoto = this.user ? getAccountPhoto(this.user.id) : null;
     } catch {
       this.profilePhoto = null;
     }

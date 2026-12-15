@@ -1,3 +1,4 @@
+import { seedDemoAccountPhoto } from '../shared/profile-photos';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import {
@@ -131,7 +132,10 @@ export class AuthService {
 
     return this.http.get<SuccessResponse<UserRecord>>(`${this.apiUrl}/users/me`).pipe(
       map((res) => res.data),
-      tap((user) => this.currentUserSubject.next(user)),
+      tap((user) => {
+        seedDemoAccountPhoto(user);
+        this.currentUserSubject.next(user);
+      }),
       catchError((err) => {
         this.errorSubject.next(toMessage(err, 'Não foi possível carregar o usuário atual.'));
         return throwError(() => err);

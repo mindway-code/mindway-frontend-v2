@@ -1,3 +1,4 @@
+import { getChildProfilePhoto } from '../../../../shared/profile-photos';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -72,19 +73,7 @@ export class ReportsChildSelectorComponent {
   }
 
   getPhoto(child: ChildRecord): string | null {
-    const data = child as ChildRecord & Record<string, unknown>;
-    const photo = data['photoUrl'] ?? data['avatarUrl'] ?? data['imageUrl'] ?? data['photo'];
-    if (typeof photo === 'string' && photo.trim()) return photo;
-    if (typeof localStorage === 'undefined') return null;
-
-    try {
-      const saved = localStorage.getItem(`mindway-child-profile-${child.id}`);
-      const profile = saved ? (JSON.parse(saved) as Record<string, unknown>) : null;
-      const savedPhoto = profile?.['photo'] ?? profile?.['photoUrl'];
-      return typeof savedPhoto === 'string' && savedPhoto.trim() ? savedPhoto : null;
-    } catch {
-      return null;
-    }
+    return getChildProfilePhoto(child);
   }
 
   trackById(_index: number, child: ChildRecord): string {

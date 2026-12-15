@@ -1,3 +1,4 @@
+import { getChildProfilePhoto } from '../../shared/profile-photos';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 
 import { ActivatedRoute } from '@angular/router';
@@ -404,20 +405,7 @@ export class AnamnesisComponent implements OnInit {
   }
 
   getChildPhoto(child: ChildRecord): string | null {
-    const data = child as any;
-    const photo = data.photoUrl ?? data.avatarUrl ?? data.imageUrl ?? data.photo;
-    if (typeof photo === 'string' && photo.trim()) return photo;
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const saved = localStorage.getItem(`mindway-child-profile-${child.id}`);
-        const profile = saved ? JSON.parse(saved) : null;
-        const savedPhoto = profile?.photo ?? profile?.photoUrl;
-        return typeof savedPhoto === 'string' && savedPhoto.trim() ? savedPhoto : null;
-      } catch {
-        return null;
-      }
-    }
-    return null;
+    return getChildProfilePhoto(child);
   }
 
   getChildAge(child: ChildRecord): string {

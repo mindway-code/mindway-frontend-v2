@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../../shared/profile-photos';
 import { Component, HostListener } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 
@@ -40,8 +41,7 @@ export class DashboardLayoutComponent {
   }
 
   getProfilePhoto(userId: string): string | null {
-    if (typeof localStorage === 'undefined') return null;
-    return localStorage.getItem(`mindway-account-photo-${userId}`);
+    return getAccountPhoto(userId);
   }
   toggleSidebar(): void {
     if (this.isMobileViewport) {

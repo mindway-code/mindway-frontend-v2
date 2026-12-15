@@ -1,3 +1,4 @@
+import { getAccountPhoto } from '../../shared/profile-photos';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -20,7 +21,8 @@ import {
   type LegalDocumentType,
 } from '../../shared/legal/legal-content';
 
-type SettingsSection = 'account' | 'security' | 'notifications' | 'connections' | 'childLinks' | 'privacy';
+type SettingsSection =
+  'account' | 'security' | 'notifications' | 'connections' | 'childLinks' | 'privacy';
 type NotificationPreferences = Record<
   'messages' | 'reports' | 'anamnesis' | 'professionalNotes' | 'email' | 'whatsapp' | 'inApp',
   boolean
@@ -94,6 +96,7 @@ export class SettingsComponent implements OnInit {
   accountMessage = '';
   accountMessageDismissed = false;
   profilePhoto: string | null = null;
+  accountPhotoError: string | null = null;
   phoneNumber = '';
   private accountUser: UserRecord | null = null;
   passwordMessage = '';
@@ -224,7 +227,7 @@ export class SettingsComponent implements OnInit {
           { emitEvent: false },
         );
         this.phoneNumber = localStorage.getItem(`mindway-account-phone-${user.id}`) ?? '';
-        this.profilePhoto = localStorage.getItem(`mindway-account-photo-${user.id}`);
+        this.profilePhoto = getAccountPhoto(user.id);
       }
     });
     this.childService
@@ -301,22 +304,40 @@ export class SettingsComponent implements OnInit {
   onProfilePhotoSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
+    this.accountPhotoError = null;
+    input.value = '';
     if (!file) return;
-    if (!file.type.startsWith('image/')) return;
+    if (!file.type.startsWith('image/') || file.size > 2_000_000) {
+      this.accountPhotoError = 'Selecione uma imagem de até 2 MB.';
+      return;
+    }
+    const user = this.accountUser;
+    if (!user) return;
     const reader = new FileReader();
     reader.onload = () => {
-      this.profilePhoto = String(reader.result);
-      const user = this.accountUser;
-      if (user) localStorage.setItem(`mindway-account-photo-${user.id}`, this.profilePhoto!);
+      try {
+        const photo = String(reader.result);
+        localStorage.setItem(`mindway-account-photo-${user.id}`, photo);
+        this.profilePhoto = photo;
+      } catch {
+        this.accountPhotoError = 'Não foi possível salvar a foto neste navegador.';
+      }
     };
+    reader.onerror = () => (this.accountPhotoError = 'Não foi possível ler a imagem.');
     reader.readAsDataURL(file);
     input.value = '';
   }
 
   removeProfilePhoto(): void {
-    this.profilePhoto = null;
     const user = this.accountUser;
-    if (user) localStorage.removeItem(`mindway-account-photo-${user.id}`);
+    if (!user) return;
+    try {
+      localStorage.setItem(`mindway-account-photo-${user.id}`, '');
+      this.profilePhoto = null;
+      this.accountPhotoError = null;
+    } catch {
+      this.accountPhotoError = 'Não foi possível remover a foto neste navegador.';
+    }
   }
 
   changePassword(): void {

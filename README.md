@@ -37,6 +37,20 @@ Output goes to `dist/mindway-frontend-v2/browser/`.
 
 ## Development Workflow
 
+### Child connections in Settings
+
+Open **Configurações → Crianças conectadas** to connect using the responsible
+user's access code or remove your own connection. Disconnection preserves the child,
+authored reports, history, responsibility relationships, and other users' links.
+Access is checked again by the API after disconnection. This screen uses the
+authenticated `GET`/`POST /api/association-children` and
+`DELETE /api/association-children/:childId` endpoints, so deploy the API before
+the frontend. Existing browser-local invitation drafts remain in Rede de Apoio.
+
+Verify against the local Docker stack with
+`npx playwright test e2e/settings-child-connections.spec.ts`. The test creates and
+cleans up disposable data and runs on desktop and mobile Chrome.
+
 ### Production API routing
 
 Production keeps `environment.apiUrl` at `/api`. The deployed `public/_redirects`

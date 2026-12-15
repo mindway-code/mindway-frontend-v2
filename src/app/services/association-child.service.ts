@@ -30,6 +30,16 @@ export class AssociationChildService {
 
   constructor(private readonly http: HttpClient) {}
 
+  listConnections(): Observable<ChildConnection[]> {
+    return this.http
+      .get<SuccessResponse<ChildConnection[]>>(this.associationChildrenUrl)
+      .pipe(map((res) => res.data));
+  }
+
+  disconnect(childId: string): Observable<unknown> {
+    return this.http.delete(`${this.associationChildrenUrl}/${childId}`);
+  }
+
   associateByAccessCode(payload: CreateAssociationChildDTO): Observable<AssociateChildResult> {
     this.loadingSubject.next(true);
     this.errorSubject.next(null);
@@ -45,4 +55,10 @@ export class AssociationChildService {
         finalize(() => this.loadingSubject.next(false)),
       );
   }
+}
+
+export interface ChildConnection {
+  id: string;
+  childId: string;
+  child: { id: string; name: string };
 }

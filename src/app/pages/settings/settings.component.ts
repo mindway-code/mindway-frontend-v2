@@ -20,7 +20,7 @@ import {
   type LegalDocumentType,
 } from '../../shared/legal/legal-content';
 
-type SettingsSection = 'account' | 'security' | 'notifications' | 'connections' | 'privacy';
+type SettingsSection = 'account' | 'security' | 'notifications' | 'connections' | 'childLinks' | 'privacy';
 type NotificationPreferences = Record<
   'messages' | 'reports' | 'anamnesis' | 'professionalNotes' | 'email' | 'whatsapp' | 'inApp',
   boolean
@@ -86,6 +86,7 @@ export class SettingsComponent implements OnInit {
     security: 'Segurança',
     notifications: 'Notificações',
     connections: 'Rede de Apoio',
+    childLinks: 'Crianças conectadas',
     privacy: 'Termos e política de privacidade',
   };
 

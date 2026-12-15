@@ -73,6 +73,7 @@ import { InstitutionDashboardComponent } from './pages/dashborad/components/inst
 import { RoleDashboardShellComponent } from './pages/dashborad/components/role-dashboard-shell/role-dashboard-shell.component';
 import { MessagesComponent } from './pages/messages/messages.component';
 import { SettingsComponent } from './pages/settings/settings.component';
+import { ChildConnectionsComponent } from './pages/settings/child-connections.component';
 import { AccessHistoryComponent } from './pages/access-history/access-history.component';
 import { PageSkeletonComponent } from './shared/page-skeleton/page-skeleton.component';
 
@@ -145,6 +146,7 @@ registerLocaleData(localePt);
     PageSkeletonComponent,
   ],
   imports: [
+    ChildConnectionsComponent,
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,

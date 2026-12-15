@@ -105,9 +105,10 @@ test('four Brazilian users complete the child and report flow with two concurren
       register('Instituto Escola e Clínica Aurora', 'enterprise'),
     ]);
     const beforeAssociation = await Promise.all(
-      [professional, enterprise].map((actor) =>
+      [professional, enterprise].flatMap((actor) => [
         request.get(`${api}/reports-children/${therapistReport.id}`, { headers: headers(actor) }),
-      ),
+        request.get(`${api}/children/${childId}/activity-history`, { headers: headers(actor) }),
+      ]),
     );
     for (const response of beforeAssociation) expect(response.status()).toBe(403);
     const links = await Promise.all(
@@ -155,7 +156,19 @@ test('four Brazilian users complete the child and report flow with two concurren
     expect((await data<Array<{ id: string }>>(reports)).map((report) => report.id)).toEqual(
       expect.arrayContaining([therapistReport.id, school.id]),
     );
-    expect(clinicHistory.status()).toBe(403);
+    expect(clinicHistory.status()).toBe(200);
+    for (const actor of [therapist, professional, enterprise]) {
+      const linkedHistory = await data<{ items: Array<{ area: string; action: string }> }>(
+        await request.get(`${api}/children/${childId}/activity-history`, {
+          headers: headers(actor),
+        }),
+      );
+      expect(linkedHistory.items).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ area: 'CHILD_PROFILE', action: 'UPDATED' }),
+        ]),
+      );
+    }
     expect(forbiddenUpdate.status()).toBe(403);
     expect(
       (

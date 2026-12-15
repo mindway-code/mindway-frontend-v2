@@ -92,8 +92,7 @@ For the four-user permission and paired-load flow, run
 Brazilian family, therapist, health professional, and enterprise accounts. The
 enterprise account represents a clinic and school under the current role model.
 `LOAD_ROUNDS` controls the two-user read rounds (default 10, maximum 50). The
-clinic's child activity-history request is expected to return 403; it can view
-report revisions.
+clinic can read child activity history and report revisions after association.
 
 Both browser traffic and API test requests now exercise the container proxy.
 Integration tests use the API's development database; apply the API's development
